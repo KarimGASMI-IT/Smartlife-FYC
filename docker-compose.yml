@@ -1,0 +1,63 @@
+name: smartlife
+
+services:
+  postgres:
+    image: postgres:16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Database required}
+      POSTGRES_USER: ${POSTGRES_USER:?User required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
+      TZ: ${TZ:-UTC}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:?Database required}
+      POSTGRES_USER: ${POSTGRES_USER:?User required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
+      TZ: ${TZ:-UTC}
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 10s
+      timeout: 8s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  postgres_data:

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>SmartLife - Mon espace bien-être</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">SmartLife<span>+</span></div>
+    <div class="tag">LAB — v0.1</div>
+</header>
+
+<main class="container">
+
+    <div class="notice">
+        Environnement pédagogique.
+        Toutes les données sont fictives.
+        Ne saisir aucune donnée personnelle réelle.
+    </div>
+
+    <section class="welcome">
+        <p class="eyebrow">MON ESPACE BIEN-ÊTRE</p>
+        <h1 id="greeting">Bienvenue sur SmartLife</h1>
+        <p id="profile">Chargement du profil...</p>
+    </section>
+
+    <form id="profile-form" class="profile-selector">
+        <label for="user-id">Profil de démonstration</label>
+        <input id="user-id" type="number"
+               min="1" value="4821" required>
+        <button type="submit">Charger le profil</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite">
+        Connexion à SmartLife...
+    </p>
+
+    <section class="metrics">
+        <article class="card">
+            <p>Activité physique</p>
+            <strong id="steps">--</strong>
+            <small>pas</small>
+        </article>
+
+        <article class="card">
+            <p>Distance parcourue</p>
+            <strong id="distance">--</strong>
+            <small>km</small>
+        </article>
+
+        <article class="card">
+            <p>Sommeil</p>
+            <strong id="sleep">--</strong>
+            <small>Dernière mesure</small>
+        </article>
+
+        <article class="card">
+            <p>Fréquence cardiaque</p>
+            <strong id="heart">--</strong>
+            <small>bpm</small>
+        </article>
+
+        <article class="card">
+            <p>Poids</p>
+            <strong id="weight">--</strong>
+            <small>kg</small>
+        </article>
+
+        <article class="card">
+            <p>Calories</p>
+            <strong id="calories">--</strong>
+            <small>kcal</small>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Mon activité physique</h2>
+        <p>Mes sept derniers événements enregistrés</p>
+        <div id="chart"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Mes objets connectés</h2>
+
+        <div class="devices">
+            <article class="device">
+                <strong>Bracelet SmartLife</strong>
+                <p>Activité, sommeil et rythme cardiaque</p>
+                <small>Appareil simulé</small>
+            </article>
+            <article class="device">
+                <strong>Balance SmartLife</strong>
+                <p>Suivi du poids</p>
+                <small>Appareil simulé</small>
+            </article>
+        </div>
+
+        <h3>Synchroniser mes mesures</h3>
+
+        <form id="activity-form">
+            <div class="form-grid">
+
+                <label>Nombre de pas
+                    <input name="steps" type="number"
+                           min="0" max="100000" required>
+                </label>
+
+                <label>Distance (km)
+                    <input name="distance_km" type="number"
+                           min="0" max="200"
+                           step="0.01" required>
+                </label>
+
+                <label>Calories (kcal)
+                    <input name="calories" type="number"
+                           min="0" max="15000" required>
+                </label>
+
+                <label>Sommeil (minutes)
+                    <input name="sleep_minutes" type="number"
+                           min="0" max="1440" required>
+                </label>
+
+                <label>Poids (kg)
+                    <input name="weight_kg" type="number"
+                           min="0.01" max="500"
+                           step="0.01" required>
+                </label>
+
+                <label>Fréquence cardiaque (bpm)
+                    <input name="heart_rate_avg" type="number"
+                           min="30" max="220" required>
+                </label>
+
+                <label>Score de sommeil (/100)
+                    <input name="sleep_score" type="number"
+                           min="0" max="100" required>
+                </label>
+
+            </div>
+
+            <button id="sync-button" type="submit" disabled>
+                Synchroniser mes mesures
+            </button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Historique des mesures</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Pas</th>
+                        <th>Distance</th>
+                        <th>Sommeil</th>
+                        <th>Poids</th>
+                        <th>FC</th>
+                    </tr>
+                </thead>
+                <tbody id="history"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    SmartLife-FYC | Projet pédagogique ESGI |
+    Observabilité, sécurité et minimisation des données
+</footer>
+
+</body>
+</html>

@@ -39,6 +39,10 @@ services:
 
     environment:
       POSTGRES_HOST: postgres
+      MINIO_ENDPOINT: "minio:9000"
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Utilisateur requis}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Mot de passe requis}
+      MINIO_BUCKET: ${MINIO_BUCKET:-exports}
       POSTGRES_PORT: "5432"
       POSTGRES_DB: ${POSTGRES_DB:?Database required}
       POSTGRES_USER: ${POSTGRES_USER:?User required}
@@ -90,5 +94,45 @@ services:
       retries: 5
       start_period: 15s
 
+
+  minio:
+    image: smartlife-minio:2025-10-15
+    build:
+      context: ./config/minio
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Utilisateur requis}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Mot de passe requis}
+      MINIO_BUCKET: ${MINIO_BUCKET:-exports}
+      TZ: ${TZ:-UTC}
+
+    command:
+      - server
+      - /data
+      - --console-address
+      - ":9001"
+
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+    volumes:
+      - minio_data:/data
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/minio/health/ready', timeout=5)"
+      interval: 15s
+      timeout: 8s
+      retries: 10
+      start_period: 30s
+
 volumes:
   postgres_data:
+  minio_data:

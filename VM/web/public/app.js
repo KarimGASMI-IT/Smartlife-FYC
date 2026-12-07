@@ -35,6 +35,8 @@ function setBusy(value) {
 
     $("user-id").disabled = value;
 
+    $("export-button").disabled = value || currentUser === null;
+
     $("sync-button").disabled =
         value || currentUser === null;
 
@@ -246,3 +248,57 @@ activityForm.addEventListener("submit", async (event) => {
 });
 
 selectProfile(4821);
+
+
+// Export des données personnelles fictives.
+
+$("export-button").addEventListener("click", async () => {
+    if (busy || !currentUser) return;
+
+    const userId = currentUser.id;
+    const message = $("export-status");
+
+    setBusy(true);
+
+    message.textContent =
+        "Génération de votre export en cours...";
+
+    try {
+        const response = await fetch(
+            `/api/users/${userId}/exports`,
+            {
+                method: "POST",
+                cache: "no-store",
+                signal: AbortSignal.timeout(60000)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `smartlife-${userId}.json`;
+
+        document.body.append(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        message.textContent =
+            "Export enregistré dans MinIO. " +
+            "Téléchargement lancé.";
+
+    } catch (error) {
+        message.textContent =
+            `Échec de l'export : ${error.message}`;
+
+    } finally {
+        setBusy(false);
+    }
+});

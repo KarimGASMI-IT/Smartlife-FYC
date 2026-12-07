@@ -6,7 +6,7 @@
           content="width=device-width, initial-scale=1">
     <title>SmartLife - Mon espace bien-être</title>
     <link rel="stylesheet" href="/style.css">
-    <script src="/app.js" defer></script>
+    <script src="/app.js?v=2" defer></script>
 </head>
 <body>
 
@@ -168,6 +168,23 @@
                 <tbody id="history"></tbody>
             </table>
         </div>
+    </section>
+
+
+    <section class="panel">
+        <h2>Mes données personnelles</h2>
+
+        <p>
+            Téléchargez une copie de votre profil et de
+            votre historique de bien-être au format JSON.
+        </p>
+
+        <button id="export-button" type="button" disabled>
+            Exporter mes données (JSON)
+        </button>
+
+        <p id="export-status" role="status"
+           aria-live="polite"></p>
     </section>
 
 </main>

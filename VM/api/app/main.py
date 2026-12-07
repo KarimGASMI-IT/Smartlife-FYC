@@ -174,3 +174,9 @@ def create_activity(activity: ActivityCreate):
         )
 
     return row
+
+
+# Intégration du service d'export.
+from app.exports import router as exports_router
+
+app.include_router(exports_router)

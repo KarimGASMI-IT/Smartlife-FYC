@@ -14,6 +14,10 @@ RUN groupadd --system smartlife \
 
 COPY --chown=smartlife:smartlife app/ ./app/
 
+# Répertoire des journaux applicatifs.
+RUN install -d -o smartlife -g smartlife -m 0755 /var/log/smartlife \
+    && install -o smartlife -g smartlife -m 0644 /dev/null /var/log/smartlife/smartlife-api.log
+
 USER smartlife
 
 EXPOSE 8000

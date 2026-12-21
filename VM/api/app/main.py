@@ -180,3 +180,9 @@ def create_activity(activity: ActivityCreate):
 from app.exports import router as exports_router
 
 app.include_router(exports_router)
+
+
+# Journalisation applicative SmartLife.
+from app.logging_config import log_request
+
+app.middleware("http")(log_request)

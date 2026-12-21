@@ -1,0 +1,29 @@
+// SmartLife-FYC — Pipeline de collecte v0.
+// Les journaux synthétiques sont transmis sans masquage.
+
+logging {
+  level  = "info"
+  format = "logfmt"
+}
+
+local.file_match "smartlife_api" {
+  path_targets = [
+    {
+      "__path__" = "/var/log/smartlife/*.log",
+      "job"      = "smartlife-api",
+    },
+  ]
+
+  sync_period = "5s"
+}
+
+loki.source.file "smartlife_api" {
+  targets    = local.file_match.smartlife_api.targets
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

@@ -49,6 +49,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
       TZ: ${TZ:-UTC}
 
+    volumes:
+      - smartlife_logs:/var/log/smartlife
+
     ports:
       - "127.0.0.1:8000:8000"
 
@@ -133,6 +136,46 @@ services:
       retries: 10
       start_period: 30s
 
+
+  loki:
+    image: grafana/loki@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e
+    restart: unless-stopped
+
+    command:
+      - -config.file=/etc/loki/loki-config.yaml
+
+    ports:
+      - "127.0.0.1:3100:3100"
+
+    volumes:
+      - ./config/loki:/etc/loki:ro
+      - loki_data:/loki
+
+  alloy:
+    image: grafana/alloy@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189
+    restart: unless-stopped
+
+    depends_on:
+      - loki
+      - api
+
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+
+    ports:
+      - "127.0.0.1:12345:12345"
+
+    volumes:
+      - ./config/alloy:/etc/alloy:ro
+      - smartlife_logs:/var/log/smartlife:ro
+      - alloy_data:/var/lib/alloy/data
+
 volumes:
   postgres_data:
   minio_data:
+  smartlife_logs:
+  loki_data:
+  alloy_data:

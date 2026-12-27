@@ -191,7 +191,32 @@ services:
       retries: 5
       start_period: 20s
 
+  # Traces du laboratoire. Seule l'API HTTP de Tempo est publiée sur la VM.
+  tempo:
+    image: grafana/tempo:3.1.2@sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731
+    restart: unless-stopped
+    command:
+      - -target=all
+      - -config.file=/etc/tempo/tempo.yaml
+    ports:
+      - "127.0.0.1:3200:3200"
+    volumes:
+      - ./config/tempo:/etc/tempo:ro
+      - tempo_data:/var/tempo
+
+  # Réception OTLP et contrôle de disponibilité sur le réseau Docker.
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+    restart: unless-stopped
+    depends_on:
+      - tempo
+    command:
+      - --config=/etc/otelcol-contrib/otel-collector-config.yaml
+    volumes:
+      - ./config/otel-collector:/etc/otelcol-contrib:ro
+
 volumes:
+  tempo_data:
   prometheus_data:
   postgres_data:
   minio_data:

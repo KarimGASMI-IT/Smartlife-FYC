@@ -5,6 +5,8 @@ import os
 import psycopg
 from psycopg.rows import dict_row
 
+from app.db_tracing import TracedCursor
+
 
 def get_connection():
     return psycopg.connect(
@@ -15,4 +17,5 @@ def get_connection():
         password=os.environ["POSTGRES_PASSWORD"],
         connect_timeout=5,
         row_factory=dict_row,
+        cursor_factory=TracedCursor,
     )

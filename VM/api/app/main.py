@@ -5,10 +5,12 @@ from fastapi import Request, Response
 from fastapi import FastAPI, HTTPException, Query
 
 from app.database import get_connection
+from app.http_tracing import TraceRequests, tracing_lifespan
 from app.schemas import ActivityCreate
 
 
 app = FastAPI(
+    lifespan=tracing_lifespan,
     title="SmartLife API",
     description=(
         "API pedagogique de suivi du bien-etre. "
@@ -17,6 +19,8 @@ app = FastAPI(
     ),
     version="0.1.0",
 )
+
+app.add_middleware(TraceRequests)
 
 
 @app.get("/")

@@ -1,0 +1,35 @@
+# SmartLife-FYC — Configuration Grafana Tempo v0.
+# Laboratoire pédagogique utilisant des données synthétiques.
+# Stockage local des traces distribuées.
+
+stream_over_http_enabled: true
+
+# Configuration du serveur HTTP.
+server:
+  http_listen_port: 3200
+  log_level: info
+
+# Réception des traces depuis OpenTelemetry Collector.
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "0.0.0.0:4317"
+
+# Stockage persistant des traces.
+storage:
+  trace:
+    backend: local
+
+    # Journal d'écriture anticipée.
+    wal:
+      path: /var/tempo/wal
+
+    # Blocs de traces.
+    local:
+      path: /var/tempo/blocks
+
+# Désactivation des rapports d'utilisation externes.
+usage_report:
+  reporting_enabled: false

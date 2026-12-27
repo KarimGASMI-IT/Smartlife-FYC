@@ -1,0 +1,47 @@
+# SmartLife-FYC — Configuration OpenTelemetry Collector v0.
+# Laboratoire pédagogique utilisant des données synthétiques.
+# Configuration initiale destinée aux exercices de minimisation.
+
+# Réception des traces applicatives.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: "0.0.0.0:4317"
+
+      http:
+        endpoint: "0.0.0.0:4318"
+
+# Regroupement des traces avant transmission.
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 512
+
+# Transmission des traces vers Grafana Tempo.
+exporters:
+  otlp_grpc/tempo:
+    endpoint: "tempo:4317"
+    tls:
+      insecure: true
+
+# Contrôle de disponibilité du Collector.
+extensions:
+  health_check:
+    endpoint: "0.0.0.0:13133"
+
+# Activation des composants et définition du pipeline.
+service:
+  extensions:
+    - health_check
+
+  pipelines:
+    traces:
+      receivers:
+        - otlp
+
+      processors:
+        - batch
+
+      exporters:
+        - otlp_grpc/tempo

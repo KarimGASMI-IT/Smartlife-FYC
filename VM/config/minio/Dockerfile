@@ -5,7 +5,7 @@ ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local \
     GOMAXPROCS=4
 
-# Compilation depuis les sources officielles MinIO.
+# Compilation depuis les sources officielles de MinIO.
 RUN go install -p 4 \
     github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z
 

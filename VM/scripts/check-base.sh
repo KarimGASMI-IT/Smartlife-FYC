@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Recette V0, sans écriture métier, sans modification de la configuration.
+# Recette de la V0, sans écriture métier ni modification de la configuration.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 echecs=0
@@ -104,10 +104,10 @@ if (( echecs )); then
     exit 1
 fi
 controle "Onze services actifs" services
-controle "Interface et proxy Nginx en mode LAB" web
+controle "Interface web et proxy Nginx en mode LAB" web
 controle "API, documentation et accès PostgreSQL" api
 controle "Données de départ et comptes préservés pour le TP5" donnees
-controle "MinIO et bucket des exports" minio
+controle "MinIO et compartiment des exports" minio
 controle "Alloy" attendre lire '12345/-/ready'
 controle "Loki" attendre lire '3100/ready'
 controle "Prometheus et ses deux cibles" attendre prometheus

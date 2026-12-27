@@ -1,4 +1,4 @@
-"""Recette FastAPI et Psycopg sur une base de test jetable, sans Collector."""
+"""Recette FastAPI et psycopg sur une base de test jetable, sans Collector."""
 
 import asyncio
 import os

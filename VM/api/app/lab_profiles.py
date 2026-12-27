@@ -1,6 +1,6 @@
 """Profils synthétiques utilisés par le laboratoire SmartLife.
 
-Les profils reproduisent les données générées par db/02-seed.sql.
+Les profils reproduisent les données générées par VM/db/02-seed.sql.
 La simulation est limitée aux 200 premiers utilisateurs.
 Les comptes inactifs destinés au TP5 sont exclus.
 """

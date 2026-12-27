@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Initialiser le mot de passe temporaire du compte admin du LAB."""
+"""Initialiser le mot de passe temporaire du compte administrateur du LAB."""
 import argparse
 import fcntl
 import os
@@ -34,7 +34,7 @@ with p.open("r+", encoding="utf-8") as f:
         f.write(key + "=" + secrets.token_hex(24) + "\n")
         print("OK  Secret initial ajouté dans .env")
     elif len(rows) != 1 or not re.fullmatch(key + "=[0-9a-f]{48}", rows[0]):
-        sys.exit("Variable Keycloak existante de format différent. Aucun remplacement.")
+        sys.exit("La variable Keycloak existe déjà dans un autre format. Aucun remplacement.")
     elif args.show:
         if not sys.stdout.isatty():
             sys.exit("Affichage réservé à un terminal interactif.")

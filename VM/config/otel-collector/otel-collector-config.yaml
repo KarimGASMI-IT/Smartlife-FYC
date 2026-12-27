@@ -1,4 +1,4 @@
-# SmartLife-FYC — Configuration OpenTelemetry Collector v0.
+# SmartLife-FYC — Configuration OpenTelemetry Collector V0.
 # Laboratoire pédagogique utilisant des données synthétiques.
 # Configuration initiale destinée aux exercices de minimisation.
 
@@ -30,7 +30,7 @@ extensions:
   health_check:
     endpoint: "0.0.0.0:13133"
 
-# Activation des composants et définition du pipeline.
+# Activation des composants et définition de la chaîne de traitement.
 service:
   extensions:
     - health_check

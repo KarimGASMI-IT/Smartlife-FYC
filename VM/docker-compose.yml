@@ -7,9 +7,9 @@ services:
     restart: unless-stopped
 
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:?Database required}
-      POSTGRES_USER: ${POSTGRES_USER:?User required}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
+      POSTGRES_DB: ${POSTGRES_DB:?Nom de la base requis}
+      POSTGRES_USER: ${POSTGRES_USER:?Utilisateur requis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Mot de passe requis}
       TZ: ${TZ:-UTC}
 
     volumes:
@@ -44,9 +44,9 @@ services:
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Mot de passe requis}
       MINIO_BUCKET: ${MINIO_BUCKET:-exports}
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: ${POSTGRES_DB:?Database required}
-      POSTGRES_USER: ${POSTGRES_USER:?User required}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
+      POSTGRES_DB: ${POSTGRES_DB:?Nom de la base requis}
+      POSTGRES_USER: ${POSTGRES_USER:?Utilisateur requis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Mot de passe requis}
       TZ: ${TZ:-UTC}
 
     volumes:
@@ -222,7 +222,7 @@ services:
       - "127.0.0.1:3000:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Exécuter python3 scripts/init-grafana.py}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Exécuter ./scripts/init-env.sh}"
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_AUTH_ANONYMOUS_ENABLED: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
@@ -241,7 +241,7 @@ services:
       retries: 5
       start_period: 30s
 
-  # Serveur d'identité du LAB. Le realm SmartLife sera créé pendant le TP7.
+  # Serveur de gestion des identités du LAB. Le domaine (realm) smartlife sera créé au TP7.
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
     command: ["start-dev"]
@@ -251,7 +251,7 @@ services:
       - "127.0.0.1:8080:8080"
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD:?Exécuter python3 scripts/init-keycloak.py}"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD:?Exécuter ./scripts/init-env.sh}"
       KC_DB: dev-file
       KC_HEALTH_ENABLED: "true"
       KC_HOSTNAME: "http://127.0.0.1:18081"

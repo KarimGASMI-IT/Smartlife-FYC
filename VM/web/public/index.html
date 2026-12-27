@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
-    <title>SmartLife - Mon espace bien-être</title>
+    <title>SmartLife — Mon espace bien-être</title>
     <link rel="stylesheet" href="/style.css">
-    <script src="/app.js?v=2" defer></script>
+    <script src="/app.js?v=3" defer></script>
 </head>
 <body>
 
@@ -26,7 +26,7 @@
     <section class="welcome">
         <p class="eyebrow">MON ESPACE BIEN-ÊTRE</p>
         <h1 id="greeting">Bienvenue sur SmartLife</h1>
-        <p id="profile">Chargement du profil...</p>
+        <p id="profile">Chargement du profil…</p>
     </section>
 
     <form id="profile-form" class="profile-selector">
@@ -37,7 +37,7 @@
     </form>
 
     <p id="status" role="status" aria-live="polite">
-        Connexion à SmartLife...
+        Connexion à SmartLife…
     </p>
 
     <section class="metrics">
@@ -137,7 +137,7 @@
                            min="30" max="220" required>
                 </label>
 
-                <label>Score de sommeil (/100)
+                <label>Score de sommeil (sur 100)
                     <input name="sleep_score" type="number"
                            min="0" max="100" required>
                 </label>
@@ -162,7 +162,7 @@
                         <th>Distance</th>
                         <th>Sommeil</th>
                         <th>Poids</th>
-                        <th>FC</th>
+                        <th>Fréquence cardiaque</th>
                     </tr>
                 </thead>
                 <tbody id="history"></tbody>

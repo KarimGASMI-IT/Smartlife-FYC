@@ -59,7 +59,7 @@ async function api(path, options = {}) {
             ? data.detail
             : "Requête refusée ou service indisponible";
 
-        throw new Error(`HTTP ${response.status}: ${detail}`);
+        throw new Error(`HTTP ${response.status} : ${detail}`);
     }
 
     return response.json();
@@ -173,7 +173,7 @@ async function selectProfile(userId) {
 
     currentUser = null;
     setBusy(true);
-    status("Chargement du profil...");
+    status("Chargement du profil…");
 
     try {
         await loadProfile(userId);
@@ -213,7 +213,7 @@ activityForm.addEventListener("submit", async (event) => {
     }
 
     setBusy(true);
-    status("Synchronisation des mesures...");
+    status("Synchronisation des mesures…");
 
     try {
         await api("/activities", {
@@ -261,7 +261,7 @@ $("export-button").addEventListener("click", async () => {
     setBusy(true);
 
     message.textContent =
-        "Génération de votre export en cours...";
+        "Préparation de votre export…";
 
     try {
         const response = await fetch(

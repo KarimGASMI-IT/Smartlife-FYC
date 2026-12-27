@@ -1,4 +1,4 @@
--- SmartLife-FYC — Schéma initial v0
+-- SmartLife-FYC — Schéma initial V0
 -- Toutes les données sont fictives.
 
 BEGIN;

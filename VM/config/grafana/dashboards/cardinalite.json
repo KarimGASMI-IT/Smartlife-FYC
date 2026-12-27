@@ -126,7 +126,7 @@
     },
     {
       "id": 6,
-      "title": "IP distinctes",
+      "title": "Adresses IP distinctes",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -177,7 +177,7 @@
     },
     {
       "id": 7,
-      "title": "E-mails distincts",
+      "title": "Adresses e-mail distinctes",
       "type": "stat",
       "datasource": {
         "type": "prometheus",

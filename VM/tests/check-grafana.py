@@ -51,8 +51,8 @@ def wait_for(label, check, timeout=45):
         time.sleep(2)
 
 
-wait_for("Grafana et base interne", lambda: get("/api/health")["database"] == "ok", 100)
-print("Version Grafana", get("/api/health")["version"])
+wait_for("Grafana et sa base interne", lambda: get("/api/health")["database"] == "ok", 100)
+print("Version de Grafana", get("/api/health")["version"])
 sources = {"prometheus": "http://prometheus:9090", "loki": "http://loki:3100",
            "tempo": "http://tempo:3200"}
 for name, url in sources.items():
@@ -65,7 +65,7 @@ for uid in ("smartlife-v0", "smartlife-cardinalite"):
     def dashboard_ok():
         item = get("/apis/dashboard.grafana.app/v1/namespaces/default/dashboards/" + uid)
         return item["metadata"]["name"] == uid and bool(item["spec"]["panels"])
-    wait_for("Tableau " + uid, dashboard_ok)
+    wait_for("Tableau de bord " + uid, dashboard_ok)
 
 start = time.time_ns()
 with client.open("http://127.0.0.1/api/users/4821", timeout=10) as response:

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Initialiser les quatre services sans remplacer les secrets du laboratoire.
+# Initialiser les secrets des quatre services sans remplacer les valeurs existantes.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 umask 077

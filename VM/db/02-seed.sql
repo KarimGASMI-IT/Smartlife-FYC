@@ -4,7 +4,7 @@
 
 BEGIN;
 
--- 1000 utilisateurs, dont 40 comptes inactifs.
+-- 1 000 utilisateurs, dont 40 comptes inactifs.
 
 INSERT INTO users (
     id,
@@ -41,7 +41,7 @@ SELECT
     END
 FROM generate_series(1, 1000) AS s(i);
 
--- 6720 événements récents : 960 utilisateurs x 7 jours.
+-- 6 720 événements récents : 960 utilisateurs × 7 jours.
 
 INSERT INTO activity_events (
     user_id,
@@ -67,7 +67,7 @@ SELECT
 FROM generate_series(1, 960) AS users(u)
 CROSS JOIN generate_series(1, 7) AS days(d);
 
--- 6800 événements anciens pour le futur TP de rétention.
+-- 6 800 événements anciens pour le TP sur la rétention.
 
 INSERT INTO activity_events (
     user_id,

@@ -1,4 +1,4 @@
-"""API SmartLife-FYC - Laboratoire pédagogique v0."""
+"""API SmartLife-FYC — Laboratoire pédagogique V0."""
 
 import psycopg
 from fastapi import Request, Response
@@ -47,7 +47,7 @@ def health():
     except psycopg.Error:
         raise HTTPException(
             status_code=503,
-            detail="Database unavailable",
+            detail="Base de données indisponible",
         )
 
 
@@ -94,7 +94,7 @@ def get_user(user_id: int):
     if row is None:
         raise HTTPException(
             status_code=404,
-            detail="User not found",
+            detail="Utilisateur introuvable",
         )
 
     return row
@@ -133,7 +133,7 @@ def create_activity(activity: ActivityCreate, request: Request):
         if user is None:
             raise HTTPException(
                 status_code=404,
-                detail="User not found",
+                detail="Utilisateur introuvable",
             )
 
         row = conn.execute(
@@ -194,12 +194,13 @@ from app.simulation import router as simulation_router
 app.include_router(simulation_router)
 
 
-
 # Journalisation applicative SmartLife.
 from app.lab_profiles import METRIC_PROFILES
 from app.logging_config import log_request
 
 app.middleware("http")(log_request)
+
+
 # Instrumentation Prometheus de SmartLife.
 from time import perf_counter
 

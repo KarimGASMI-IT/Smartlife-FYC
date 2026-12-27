@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ajouter le mot de passe initial de Grafana au .env local de la VM."""
+"""Ajouter le mot de passe initial de Grafana dans le fichier .env local de la VM."""
 import os
 from pathlib import Path
 import re
@@ -28,4 +28,4 @@ with env.open("a+", encoding="utf-8") as file:
     elif len(lines) == 1 and re.fullmatch(r"GRAFANA_ADMIN_PASSWORD=[0-9a-f]{48}", lines[0]):
         print("Mot de passe Grafana existant conservé.")
     else:
-        raise SystemExit("Variable Grafana déjà présente avec un autre format. Aucun remplacement.")
+        raise SystemExit("La variable Grafana existe déjà dans un autre format. Aucun remplacement.")

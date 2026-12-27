@@ -1,4 +1,4 @@
-// SmartLife-FYC — Pipeline de collecte v0.
+// SmartLife-FYC — Chaîne de collecte V0.
 // Les journaux synthétiques sont transmis sans masquage.
 
 logging {

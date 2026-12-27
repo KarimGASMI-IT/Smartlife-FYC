@@ -37,7 +37,7 @@ def create_tracer_provider(
 
     provider = TracerProvider(resource=resource)
 
-    # Export HTTP vers le Collector du réseau Docker.
+    # Export HTTP vers OpenTelemetry Collector sur le réseau Docker.
     if exporter is None:
         endpoint = os.getenv(
             "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",

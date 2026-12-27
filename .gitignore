@@ -1,6 +1,6 @@
 
 # ==========================================
-# SmartLife-FYC - Fichiers exclus de Git
+# SmartLife-FYC — Fichiers exclus de Git
 # ==========================================
 
 # Variables d'environnement et secrets
@@ -31,7 +31,7 @@ htmlcov/
 dist/
 build/
 
-# Logs et fichiers temporaires
+# Journaux et fichiers temporaires
 *.log
 logs/
 *.pid
@@ -48,7 +48,7 @@ runtime/
 *.sqlite
 *.sqlite3
 
-# JavaScript et frontend
+# JavaScript et interface web
 node_modules/
 npm-debug.log*
 
@@ -61,7 +61,7 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Machines virtuelles et snapshots
+# Machines virtuelles et instantanés (snapshots)
 *.iso
 *.vmdk
 *.vmem
@@ -80,5 +80,5 @@ Desktop.ini
 *.tar.gz
 *.7z
 
-# Données générées dans la stack VM
+# Données générées dans le dossier VM
 VM/data/generated/

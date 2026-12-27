@@ -71,7 +71,7 @@ async def log_request(request: Request, call_next):
     profile = DEMO_PROFILES.get(user_id)
 
     if profile:
-        # Fuite simulée, volontairement présente dans v0.
+        # Fuite simulée, volontairement présente dans la V0.
         # Aucun véritable jeton d'authentification n'est lu.
         logger.info(
             "method=%s route=%s status=%s "

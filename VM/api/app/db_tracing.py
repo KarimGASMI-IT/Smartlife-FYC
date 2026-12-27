@@ -1,4 +1,4 @@
-"""Spans PostgreSQL des requêtes HTTP de SmartLife."""
+"""Spans PostgreSQL associés aux requêtes HTTP de SmartLife."""
 
 import re
 from contextvars import ContextVar
@@ -51,7 +51,7 @@ def describe_query(query, params):
 
 
 class TracedCursor(psycopg.Cursor):
-    """Mesurer execute() en conservant les paramètres et le curseur Psycopg."""
+    """Mesurer execute() en conservant les paramètres et le curseur psycopg."""
 
     def execute(self, query, params=None, *, prepare=None, binary=None):
         tracer = db_tracer.get()

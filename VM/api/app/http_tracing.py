@@ -1,4 +1,4 @@
-"""Traces HTTP de SmartLife. Les attributs du TP4 proviennent du jeu fictif."""
+"""Traces HTTP de SmartLife. Les attributs du TP4 proviennent du jeu de données fictives."""
 
 from contextlib import asynccontextmanager
 from urllib.parse import urlencode
@@ -69,7 +69,7 @@ class TraceRequests:
         if method not in {"GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"}:
             method = "_OTHER"
 
-        # Seul le contexte technique est propagé, sans baggage ni en-tête métier.
+        # Seul le contexte technique est propagé, sans propager le baggage ni les en-têtes métier.
         context = TRACE_CONTEXT.extract({
             "traceparent": request.headers.get("traceparent", "")
         })

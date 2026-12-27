@@ -1,8 +1,7 @@
 # SmartLife V0 • Démarrer et vérifier le LAB
 
-Utiliser une VM Ubuntu isolée avec Docker Engine, le module Docker Compose,
-Git, Bash, Python 3, curl, jq et flock. Exécuter les commandes depuis le
-dossier `VM` du dépôt Git. Les interfaces sont liées à la boucle locale.
+Préparer une VM Ubuntu isolée en suivant les [prérequis du laboratoire](../README.md#prérequis).
+Exécuter les commandes depuis le dossier `VM` du dépôt Git. Les interfaces sont liées à la boucle locale.
 Les profils et les fuites observables sont synthétiques. Ne saisir aucune
 donnée personnelle réelle.
 
@@ -13,7 +12,7 @@ donnée personnelle réelle.
 ```
 
 La commande génère les secrets, construit les images locales, démarre les
-services, attend leur disponibilité, initialise le bucket des exports et
+services, attend leur disponibilité, initialise le compartiment (bucket) des exports et
 lance la recette. Au premier démarrage, prévoir le téléchargement des images.
 Le fichier `.env` reste local à la VM. Ne jamais le joindre à un rendu.
 Si les volumes existent déjà, conserver le fichier associé. La création
@@ -32,8 +31,8 @@ Il ne lit pas le fichier `.env` du LAB.
 
 Le second vérifie les onze services et l'état de départ du TP5. Il lit le
 profil fictif 4821, crée de la télémétrie de test et vérifie les données dans
-Grafana. Il ne crée ni activité ni export. Le test Grafana utilise le mot de
-passe initial. Ces contrôles s'appliquent à la V0, avant les corrections des TP.
+Grafana. Il ne crée ni activité ni export. Le test Grafana lit le mot de passe initial dans
+le fichier local `.env`. Ces contrôles s'appliquent à la V0, avant les corrections des TP.
 
 En cas d'échec, consulter `docker compose ps -a`, puis les journaux du service
 concerné. Ne jamais publier les secrets ni la sortie complète de
@@ -44,7 +43,7 @@ concerné. Ne jamais publier les secrets ni la sortie complète de
 | Interface | Port du poste | Destination sur la VM |
 |---|---:|---|
 | Web | 18080 | 127.0.0.1:80 |
-| API et documentation /docs | 18000 | 127.0.0.1:8000 |
+| API et documentation `/docs` | 18000 | 127.0.0.1:8000 |
 | Console MinIO | 19001 | 127.0.0.1:9001 |
 | Grafana | 13000 | 127.0.0.1:3000 |
 | Keycloak | 18081 | 127.0.0.1:8080 |

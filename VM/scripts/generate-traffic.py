@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Trafic synthétique SmartLife pour le TP3. Exécuter sur la VM du lab.
+"""Trafic synthétique SmartLife pour le TP3. Exécuter sur la VM du laboratoire.
 
-Exemples depuis le répertoire VM
+Exemples depuis le répertoire VM :
     python3 scripts/generate-traffic.py --users 10 --dry-run
     python3 scripts/generate-traffic.py --users 10
     python3 scripts/generate-traffic.py --users 10 --sync
     python3 scripts/generate-traffic.py --after 10 --users 50 --sync
 
---users indique le palier à atteindre. --after exclut les premiers profils.
-Une nouvelle exécution avec --sync ajoute de nouvelles activités à PostgreSQL.
+--users indique le palier à atteindre. --after indique le nombre de premiers profils à ignorer.
+Une nouvelle exécution avec --sync ajoute de nouvelles activités dans PostgreSQL.
 """
 
 import argparse
@@ -106,9 +106,9 @@ def play_profile(api, index, sync):
 def main():
     parser = argparse.ArgumentParser(description="Générer du trafic sur la VM SmartLife.")
     parser.add_argument("--users", type=int, required=True, help="Palier final, de 1 à 200.")
-    parser.add_argument("--after", type=int, default=0, help="Profils déjà joués à ignorer.")
+    parser.add_argument("--after", type=int, default=0, help="Nombre de premiers profils à ignorer.")
     parser.add_argument("--rate", type=int, default=5, help="Requêtes par seconde, de 1 à 10.")
-    parser.add_argument("--dry-run", action="store_true", help="Afficher le plan sans aucun appel.")
+    parser.add_argument("--dry-run", action="store_true", help="Afficher le plan sans effectuer d'appel HTTP.")
     parser.add_argument("--sync", action="store_true",
                         help="Ajouter une activité et actualiser chaque profil sélectionné.")
     args = parser.parse_args()
@@ -117,7 +117,10 @@ def main():
     if not 1 <= args.rate <= 10:
         parser.error("Le débit doit être compris entre 1 et 10.")
     count = args.users - args.after
-    print(f"{count} profils, identifiants {FIRST_ID + args.after} à {FIRST_ID + args.users - 1}.")
+    if count == 1:
+        print(f"1 profil, identifiant {FIRST_ID + args.after}.")
+    else:
+        print(f"{count} profils, identifiants {FIRST_ID + args.after} à {FIRST_ID + args.users - 1}.")
     print(f"Plan de {count * (3 + args.sync)} requêtes métier et 2 contrôles à {args.rate} req/s.")
     print(f"Activités à créer dans PostgreSQL : {count if args.sync else 0}.")
     if args.dry_run:
@@ -136,7 +139,7 @@ def main():
                 print(f"Profils traités : {completed}/{count}", flush=True)
     except (OSError, HTTPException, RuntimeError, ValueError, KeyError,
             TypeError, AttributeError, KeyboardInterrupt) as exc:
-        print(f"Arrêt après {completed} profils complets. {exc}", file=sys.stderr)
+        print(f"Arrêt. Nombre de profils intégralement traités : {completed}. {exc}", file=sys.stderr)
         if args.sync:
             print("Vérifier la dernière activité avant de relancer le script.", file=sys.stderr)
         return 1

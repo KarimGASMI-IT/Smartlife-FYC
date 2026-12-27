@@ -1,5 +1,5 @@
--- SmartLife-FYC - Schema initial v0
--- Toutes les donnees sont fictives.
+-- SmartLife-FYC — Schéma initial v0
+-- Toutes les données sont fictives.
 
 BEGIN;
 

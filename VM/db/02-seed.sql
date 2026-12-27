@@ -1,6 +1,6 @@
--- SmartLife-FYC - Jeu de donnees pedagogique
--- Aucun utilisateur reel.
--- Les dates sont relatives a l'initialisation du LAB.
+-- SmartLife-FYC — Jeu de données pédagogique
+-- Aucun utilisateur réel.
+-- Les dates sont relatives à l'initialisation du LAB.
 
 BEGIN;
 
@@ -41,7 +41,7 @@ SELECT
     END
 FROM generate_series(1, 1000) AS s(i);
 
--- 6720 evenements recents : 960 utilisateurs x 7 jours.
+-- 6720 événements récents : 960 utilisateurs x 7 jours.
 
 INSERT INTO activity_events (
     user_id,
@@ -67,7 +67,7 @@ SELECT
 FROM generate_series(1, 960) AS users(u)
 CROSS JOIN generate_series(1, 7) AS days(d);
 
--- 6800 evenements anciens pour le futur TP retention.
+-- 6800 événements anciens pour le futur TP de rétention.
 
 INSERT INTO activity_events (
     user_id,

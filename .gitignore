@@ -1,6 +1,6 @@
 
 # ==========================================
-# SmartLife-FYC - Git exclusions
+# SmartLife-FYC - Fichiers exclus de Git
 # ==========================================
 
 # Variables d'environnement et secrets
@@ -39,7 +39,7 @@ logs/
 *.swp
 *.bak
 
-# Donnees generees et sauvegardes locales
+# Données générées et sauvegardes locales
 data/generated/
 backups/
 volumes/
@@ -52,7 +52,7 @@ runtime/
 node_modules/
 npm-debug.log*
 
-# IDE et editeurs
+# IDE et éditeurs
 .vscode/
 .idea/
 
@@ -71,7 +71,7 @@ Desktop.ini
 *.ova
 *.ovf
 
-# Videos et archives de livraison
+# Vidéos et archives de livraison
 *.mp4
 *.mkv
 *.mov

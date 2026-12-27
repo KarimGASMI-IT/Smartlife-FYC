@@ -1,4 +1,4 @@
-"""API SmartLife-FYC - Laboratoire pedagogique v0."""
+"""API SmartLife-FYC - Laboratoire pédagogique v0."""
 
 import psycopg
 from fastapi import Request, Response
@@ -13,8 +13,8 @@ app = FastAPI(
     lifespan=tracing_lifespan,
     title="SmartLife API",
     description=(
-        "API pedagogique de suivi du bien-etre. "
-        "Toutes les donnees sont fictives. "
+        "API pédagogique de suivi du bien-être. "
+        "Toutes les données sont fictives. "
         "Ne pas utiliser en production."
     ),
     version="0.1.0",

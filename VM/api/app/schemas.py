@@ -1,4 +1,4 @@
-"""Modeles de validation des donnees SmartLife."""
+"""Modèles de validation des données SmartLife."""
 
 from pydantic import BaseModel, Field
 

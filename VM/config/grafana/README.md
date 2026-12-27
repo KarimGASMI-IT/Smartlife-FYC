@@ -1,8 +1,8 @@
 # Grafana • SmartLife V0
 
-Depuis le dossier `VM`, après la création du fichier `.env` par `scripts/init-env.sh`,
-lancer `python3 scripts/init-grafana.py` puis `docker compose up -d`.
-Le script ajoute uniquement la variable manquante. Conserver le fichier local en mode 600.
+Depuis le dossier `VM`, lancer `./scripts/start-lab.sh` pour une installation
+complète. Le script appelle `./scripts/init-env.sh` pour préparer les quatre
+secrets du LAB. Conserver le fichier local `.env` en mode 600.
 Le compte initial est `admin`. Son mot de passe initial figure dans la variable
 `GRAFANA_ADMIN_PASSWORD`. Modifier cette variable ne réinitialise pas un compte existant.
 Les données Grafana persistent dans le volume `grafana_data`.

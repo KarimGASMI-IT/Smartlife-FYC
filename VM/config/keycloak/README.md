@@ -6,14 +6,9 @@ PostgreSQL et des profils métier fictifs. Cette configuration est réservée au
 
 ## Premier démarrage
 
-Depuis `VM`, créer le fichier local `.env` avec `scripts/init-env.sh` s'il manque,
-puis exécuter les deux initialisations avant la première commande Compose.
-
-```bash
-python3 scripts/init-grafana.py
-python3 scripts/init-keycloak.py
-docker compose up -d --build
-```
+Depuis `VM`, exécuter `./scripts/start-lab.sh` pour initialiser et démarrer
+le LAB complet. Pour préparer uniquement les secrets, utiliser
+`./scripts/init-env.sh` avant la première commande Compose.
 
 Pour ajouter uniquement Keycloak à la V0 déjà démarrée, après initialisation,
 utiliser `docker compose up -d --no-deps --wait --wait-timeout 240 keycloak`.

@@ -1,6 +1,6 @@
 # SmartLife-FYC — Laboratoire V0
 
-Projet FYC du mastère Sécurité des réseaux et du cloud. Le laboratoire accompagne
+Projet FYC du Mastère Systèmes, Réseaux et Cloud Computing. Le laboratoire accompagne
 le parcours « Observabilité, sécurité et minimisation des données : concevoir
 sans surcollecter ». L'application simule un espace de suivi du bien-être et
 l'export de données personnelles fictives.

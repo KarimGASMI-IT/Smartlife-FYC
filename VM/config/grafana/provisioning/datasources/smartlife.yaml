@@ -1,0 +1,24 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: sl-prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 15s
+      httpMethod: POST
+  - name: Loki
+    type: loki
+    uid: sl-loki
+    access: proxy
+    url: http://loki:3100
+    editable: false
+  - name: Tempo
+    type: tempo
+    uid: sl-tempo
+    access: proxy
+    url: http://tempo:3200
+    editable: false

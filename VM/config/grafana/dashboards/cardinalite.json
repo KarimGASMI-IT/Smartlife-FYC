@@ -1,0 +1,368 @@
+{
+  "uid": "smartlife-cardinalite",
+  "title": "SmartLife • Cardinalité des métriques",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": [
+    "SmartLife",
+    "V0"
+  ],
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "type": "link",
+      "title": "Vue d’ensemble",
+      "url": "/d/smartlife-v0",
+      "keepTime": true
+    }
+  ],
+  "panels": [
+    {
+      "id": 4,
+      "title": "Séries SmartLife",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "sl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "sl-prometheus"
+          },
+          "expr": "count({__name__=~\"smartlife_.*\",job=\"smartlife-api\"}) or vector(0)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "",
+          "editorMode": "code"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "Identifiants distincts",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "sl-prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "sl-prometheus"
+          },
+          "expr": "count(count by (user_id) (smartlife_request_duration_seconds_count{user_id!=\"\",user_id!=\"0\"})) or vector(0)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "",
+          "editorMode": "code"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "IP distinctes",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "sl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "sl-prometheus"
+          },
+          "expr": "count(count by (client_ip) (smartlife_login_total{client_ip!=\"\"})) or vector(0)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "",
+          "editorMode": "code"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "title": "E-mails distincts",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "sl-prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "sl-prometheus"
+          },
+          "expr": "count(count by (user_email) (smartlife_activity_sync_total{user_email!=\"\"})) or vector(0)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "",
+          "editorMode": "code"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 1,
+      "title": "Séries SmartLife au fil du temps",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "sl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "sl-prometheus"
+          },
+          "expr": "count({__name__=~\"smartlife_.*\",job=\"smartlife-api\"})",
+          "instant": false,
+          "range": true,
+          "legendFormat": "Séries",
+          "editorMode": "code"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Connexions simulées depuis le démarrage de l’API",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "sl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "sl-prometheus"
+          },
+          "expr": "sum by (status) (smartlife_login_total)",
+          "instant": false,
+          "range": true,
+          "legendFormat": "{{status}}",
+          "editorMode": "code"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Nombre de séries par métrique",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "sl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "sl-prometheus"
+          },
+          "expr": "count by (__name__) ({__name__=~\"smartlife_.*\",job=\"smartlife-api\"})",
+          "instant": false,
+          "range": true,
+          "legendFormat": "{{__name__}}",
+          "editorMode": "code"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ]
+}
